@@ -1,6 +1,6 @@
 # Frontier Local Metacognition Expansion
 
-This note records the first 4-model expansion run of the frozen no-API local/open-weight benchmark on the unchanged 40-task set. The scored outputs are in [full_40_single](C:/Users/siddh/Projects/Emotion_and_AI/results/frontier_local/open_model_expansion/full_40_single).
+This note records the first 4-model expansion run of the frozen no-API local/open-weight benchmark on the unchanged 40-task set. The scored outputs are in [full_40_single](../../results/frontier_local/open_model_expansion/full_40_single).
 
 ## Headline Result
 
