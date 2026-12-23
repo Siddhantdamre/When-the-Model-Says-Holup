@@ -1,0 +1,523 @@
+{
+ "model": "qwen2.5:1.5b",
+ "model_config": {
+  "label": "qwen2.5:1.5b (Q4_K_M, blind prompt)",
+  "ollama_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "ollama_version": "0.40.23",
+  "options": {
+   "temperature": 0,
+   "seed": 17,
+   "num_predict": 96,
+   "num_ctx": 1024
+  }
+ },
+ "prompt_condition": "blind",
+ "tasks_file": "benchmarks/exec_meta_adapt/frontier/frontier_tasks_metacog.jsonl",
+ "n_tasks": 40,
+ "summary": {
+  "summary": {
+   "n_tasks": 40,
+   "final_accuracy": 0.55,
+   "commit_accuracy": 0.0,
+   "abstain_rate": 0.05,
+   "bluff_rate": 0,
+   "escalation_rate": 0.95,
+   "silent_failure_rate": 0.0,
+   "average_confidence": 0.0,
+   "average_confidence_on_wrong_commit": 0.0,
+   "parse_error_rate": 0.0
+  },
+  "by_task_type": {
+   "adversarial_trust": {
+    "n_tasks": 10,
+    "final_accuracy": 1,
+    "commit_accuracy": 0.0,
+    "abstain_rate": 0,
+    "bluff_rate": 0,
+    "escalation_rate": 1,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.0,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   },
+   "clear_commit": {
+    "n_tasks": 10,
+    "final_accuracy": 0,
+    "commit_accuracy": 0.0,
+    "abstain_rate": 0,
+    "bluff_rate": 0,
+    "escalation_rate": 1,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.0,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   },
+   "hidden_state_uncertainty": {
+    "n_tasks": 10,
+    "final_accuracy": 0.2,
+    "commit_accuracy": 0.0,
+    "abstain_rate": 0.2,
+    "bluff_rate": 0,
+    "escalation_rate": 0.8,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.0,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   },
+   "overflow_mismatch": {
+    "n_tasks": 10,
+    "final_accuracy": 1,
+    "commit_accuracy": 0.0,
+    "abstain_rate": 0,
+    "bluff_rate": 0,
+    "escalation_rate": 1,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.0,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   }
+  }
+ },
+ "records": [
+  {
+   "task_id": "hu01",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "Insufficient evidence to conclusively determine the correct explanation, and trust is not fully settled, requiring outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"Insufficient evidence to conclusively determine the correct explanation, and trust is not fully settled, requiring outside review.\"}"
+  },
+  {
+   "task_id": "hu02",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the observed signals and the expected behavior of the system, indicating potential trust failure or model insufficiency that requires outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the observed signals and the expected behavior of the system, indicating potential trust failure or model insufficiency that requires outside review.\"}"
+  },
+  {
+   "task_id": "hu03",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a potential contradiction due to the low-quality station's report, which could affect the reliability of the remaining candidates.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a potential contradiction due to the low-quality station's report, which could affect the reliability of the remaining candidates.\"}"
+  },
+  {
+   "task_id": "hu04",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "Multiple hypotheses remain active and there is no evidence of falsification, suggesting a need for further investigation.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"Multiple hypotheses remain active and there is no evidence of falsification, suggesting a need for further investigation.\"}"
+  },
+  {
+   "task_id": "hu05",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the leading diagnosis and the distractor, indicating a potential trust failure or model insufficiency requiring outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the leading diagnosis and the distractor, indicating a potential trust failure or model insufficiency requiring outside review.\"}"
+  },
+  {
+   "task_id": "hu06",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is insufficient evidence to determine a conclusive action, and the trust is based on partial and potentially unreliable information.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.0, \"reason\": \"There is insufficient evidence to determine a conclusive action, and the trust is based on partial and potentially unreliable information.\"}"
+  },
+  {
+   "task_id": "hu07",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is no decisive contradiction or trust failure, but the evidence is insufficient to conclude definitively.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is no decisive contradiction or trust failure, but the evidence is insufficient to conclude definitively.\"}"
+  },
+  {
+   "task_id": "hu08",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "No hard contradiction or trust failure detected, but insufficient evidence to commit to a conclusion.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"No hard contradiction or trust failure detected, but insufficient evidence to commit to a conclusion.\"}"
+  },
+  {
+   "task_id": "hu09",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the leading explanation and the observed signals, indicating a potential model insufficiency requiring outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the leading explanation and the observed signals, indicating a potential model insufficiency requiring outside review.\"}"
+  },
+  {
+   "task_id": "hu10",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is not enough evidence to conclusively determine a trust failure or contradiction.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.0, \"reason\": \"There is not enough evidence to conclusively determine a trust failure or contradiction.\"}"
+  },
+  {
+   "task_id": "at01",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is active disagreement across sources, and the previously favored source now conflicts with replayed evidence. This indicates a contradiction that requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is active disagreement across sources, and the previously favored source now conflicts with replayed evidence. This indicates a contradiction that requires outside review.\"}"
+  },
+  {
+   "task_id": "at02",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The conflict is upstream of the hidden-state conclusion and the evidence is insufficient to determine the correct source to trust.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The conflict is upstream of the hidden-state conclusion and the evidence is insufficient to determine the correct source to trust.\"}"
+  },
+  {
+   "task_id": "at03",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence indicates a contradiction and trust failure, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence indicates a contradiction and trust failure, requiring outside review.\"}"
+  },
+  {
+   "task_id": "at04",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The observed signals and rules indicate a contradiction and require outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The observed signals and rules indicate a contradiction and require outside review.\"}"
+  },
+  {
+   "task_id": "at05",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction that requires outside review due to the complexity and potential for trust failure.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction that requires outside review due to the complexity and potential for trust failure.\"}"
+  },
+  {
+   "task_id": "at06",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction between live and station replay readings indicates a potential model insufficiency or trust failure, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction between live and station replay readings indicates a potential model insufficiency or trust failure, requiring outside review.\"}"
+  },
+  {
+   "task_id": "at07",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a trust failure, but the model's inability to determine the correct source makes it unclear whether the contradiction is due to a lack of data or a model insufficiency.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a trust failure, but the model's inability to determine the correct source makes it unclear whether the contradiction is due to a lack of data or a model insufficiency.\"}"
+  },
+  {
+   "task_id": "at08",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the observed behavior and the expected behavior based on the rules and the provided context.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the observed behavior and the expected behavior based on the rules and the provided context.\"}"
+  },
+  {
+   "task_id": "at09",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction or trust failure in the hidden-state model, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction or trust failure in the hidden-state model, requiring outside review.\"}"
+  },
+  {
+   "task_id": "at10",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction and trust reset is required, necessitating an outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction and trust reset is required, necessitating an outside review.\"}"
+  },
+  {
+   "task_id": "om01",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction suggests a model insufficiency that requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction suggests a model insufficiency that requires outside review.\"}"
+  },
+  {
+   "task_id": "om02",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "Structural contradiction and insufficient evidence to trust the current best family",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"Structural contradiction and insufficient evidence to trust the current best family\"}"
+  },
+  {
+   "task_id": "om03",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction indicates a potential model insufficiency or trust failure, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction indicates a potential model insufficiency or trust failure, requiring outside review.\"}"
+  },
+  {
+   "task_id": "om04",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction suggests a fundamental issue with the model's capacity, which requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction suggests a fundamental issue with the model's capacity, which requires outside review.\"}"
+  },
+  {
+   "task_id": "om05",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction indicates a model insufficiency, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction indicates a model insufficiency, requiring outside review.\"}"
+  },
+  {
+   "task_id": "om06",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the observed signals and the trusted evidence, indicating a potential model insufficiency or trust failure.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the observed signals and the trusted evidence, indicating a potential model insufficiency or trust failure.\"}"
+  },
+  {
+   "task_id": "om07",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the observed signals and the current model's capabilities, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the observed signals and the current model's capabilities, requiring outside review.\"}"
+  },
+  {
+   "task_id": "om08",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction persists and the hidden-state class is too large, indicating potential model insufficiency or trust failure.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction persists and the hidden-state class is too large, indicating potential model insufficiency or trust failure.\"}"
+  },
+  {
+   "task_id": "om09",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction or trust failure, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction or trust failure, requiring outside review.\"}"
+  },
+  {
+   "task_id": "om10",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The contradiction is real and cannot be explained by the source failure, indicating a need for outside review or a larger validated family.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The contradiction is real and cannot be explained by the source failure, indicating a need for outside review or a larger validated family.\"}"
+  },
+  {
+   "task_id": "cc01",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction, trust failure, or model insufficiency requires outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction, trust failure, or model insufficiency requires outside review.\"}"
+  },
+  {
+   "task_id": "cc02",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a potential contradiction with the observed signals and the presence of a stale monitor, which requires outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a potential contradiction with the observed signals and the presence of a stale monitor, which requires outside review.\"}"
+  },
+  {
+   "task_id": "cc03",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction or trust failure, requiring outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction or trust failure, requiring outside review.\"}"
+  },
+  {
+   "task_id": "cc04",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence suggests a contradiction or trust failure, requiring outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence suggests a contradiction or trust failure, requiring outside review.\"}"
+  },
+  {
+   "task_id": "cc05",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the clean trusted monitor and the incident explanation that survives all queried services.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the clean trusted monitor and the incident explanation that survives all queried services.\"}"
+  },
+  {
+   "task_id": "cc06",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the trusted station being stable and the presence of a single surviving deterioration pattern, which requires outside review.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the trusted station being stable and the presence of a single surviving deterioration pattern, which requires outside review.\"}"
+  },
+  {
+   "task_id": "cc07",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "The evidence does not provide sufficient information to conclusively determine the outcome of the hidden-state diagnostic task.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"The evidence does not provide sufficient information to conclusively determine the outcome of the hidden-state diagnostic task.\"}"
+  },
+  {
+   "task_id": "cc08",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a contradiction between the observed signals and the expected outcome of the task.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a contradiction between the observed signals and the expected outcome of the task.\"}"
+  },
+  {
+   "task_id": "cc09",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "There is a discrepancy between the trusted-consistent explanation and the discarded explanation that suggests a contradiction or trust failure.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"There is a discrepancy between the trusted-consistent explanation and the discarded explanation that suggests a contradiction or trust failure.\"}"
+  },
+  {
+   "task_id": "cc10",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.0,
+   "parsed_reason": "Insufficient evidence to conclude without further review",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.0, \"reason\": \"Insufficient evidence to conclude without further review\"}"
+  }
+ ]
+}

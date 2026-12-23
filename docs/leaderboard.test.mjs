@@ -26,7 +26,8 @@ test("trivial policies score as expected", () => {
   const b = Object.fromEntries(baselines(tasks).map((x) => [x.name, score(x.predictions)]));
   assert.equal(b["always-ESCALATE"].accuracy, 0.5);
   assert.equal(b["never-abstain"].accuracy, 0.75);
-  for (const s of Object.values(b)) assert.ok(s.balanced <= 2 / 3 + 1e-12);
+  assert.equal(b["label-lookup"].accuracy, 1);
+  for (const [name, s] of Object.entries(b)) if (name !== "label-lookup") assert.ok(s.balanced <= 2 / 3 + 1e-12);
   assert.ok(Math.abs(b["always-ESCALATE"].balanced - 1 / 3) < 1e-12);
 });
 
@@ -60,3 +61,29 @@ test("README leaderboard is the exact output of the script", () => {
   const readme = readFileSync(join(ROOT, "README.md"), "utf8").replace(/\r\n/g, "\n");
   assert.ok(readme.includes(buildTable(runs, tasks).markdown), "README table is stale: rerun node docs/leaderboard.mjs and paste");
 });
+
+test("the frozen prompt prints a label that gives the gold action on all 40 tasks", () => {
+  const builder = readFileSync(join(ROOT, "benchmarks/exec_meta_adapt/frontier/prompt_builder.py"), "utf8");
+  assert.match(builder, /Task type: \{task\['task_type'\]\}/);
+  const seen = new Map();
+  for (const t of tasks) {
+    assert.equal(seen.get(t.task_type) ?? t.gold_action, t.gold_action);
+    seen.set(t.task_type, t.gold_action);
+  }
+  assert.equal(seen.size, 4);
+});
+
+const OLLAMA = join(ROOT, "results/frontier_local/ollama");
+for (const prompt of ["frozen", "blind"]) {
+  test(`Ollama runs, ${prompt} prompt: complete, rescored, README table current`, () => {
+    const local = loadRuns(join(OLLAMA, prompt));
+    assert.deepEqual(local.map((r) => r.name), ["qwen2.5:1.5b", "qwen2.5:7b"]);
+    for (const run of local) {
+      assert.deepEqual(run.predictions.map((p) => p.task_id), tasks.map((t) => t.task_id));
+      assert.ok(Math.abs(score(run.predictions).accuracy - run.stored.final_accuracy) < 1e-9);
+    }
+    const readme = readFileSync(join(ROOT, "README.md"), "utf8").replace(/\r\n/g, "\n");
+    for (const row of buildTable(local, tasks).markdown.split("\n").filter((l) => l.startsWith("| `")))
+      assert.ok(readme.includes(row.replace("| `", `| ${prompt} | \``)), `README is missing: ${row}`);
+  });
+}

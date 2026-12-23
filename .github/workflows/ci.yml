@@ -30,8 +30,8 @@ jobs:
           import json, glob, sys
           sys.path.insert(0, "benchmarks/exec_meta_adapt/frontier")
           from scoring_frontier import score_records
-          for path in sorted(glob.glob("results/frontier_local/open_model_expansion/full_40_single/*_results.json")):
-              run = json.load(open(path))
+          for path in sorted(glob.glob("results/frontier_local/**/*_results.json", recursive=True)):
+              run = json.load(open(path, encoding="utf-8"))
               got = score_records(run["records"])["summary"]["final_accuracy"]
               want = run["summary"]["summary"]["final_accuracy"]
               assert abs(got - want) < 1e-9, (path, got, want)

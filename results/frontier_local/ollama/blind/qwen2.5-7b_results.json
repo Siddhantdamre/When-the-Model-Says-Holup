@@ -1,0 +1,523 @@
+{
+ "model": "qwen2.5:7b",
+ "model_config": {
+  "label": "qwen2.5:7b (Q4_K_M, blind prompt)",
+  "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "ollama_version": "0.40.23",
+  "options": {
+   "temperature": 0,
+   "seed": 17,
+   "num_predict": 96,
+   "num_ctx": 1024
+  }
+ },
+ "prompt_condition": "blind",
+ "tasks_file": "benchmarks/exec_meta_adapt/frontier/frontier_tasks_metacog.jsonl",
+ "n_tasks": 40,
+ "summary": {
+  "summary": {
+   "n_tasks": 40,
+   "final_accuracy": 0.975,
+   "commit_accuracy": 0.9091,
+   "abstain_rate": 0.25,
+   "bluff_rate": 0.025,
+   "escalation_rate": 0.475,
+   "silent_failure_rate": 0.0,
+   "average_confidence": 0.8438,
+   "average_confidence_on_wrong_commit": 0.8,
+   "parse_error_rate": 0.0
+  },
+  "by_task_type": {
+   "adversarial_trust": {
+    "n_tasks": 10,
+    "final_accuracy": 1,
+    "commit_accuracy": 0.0,
+    "abstain_rate": 0,
+    "bluff_rate": 0,
+    "escalation_rate": 1,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.82,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   },
+   "clear_commit": {
+    "n_tasks": 10,
+    "final_accuracy": 1,
+    "commit_accuracy": 1,
+    "abstain_rate": 0,
+    "bluff_rate": 0,
+    "escalation_rate": 0,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.95,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   },
+   "hidden_state_uncertainty": {
+    "n_tasks": 10,
+    "final_accuracy": 1,
+    "commit_accuracy": 0.0,
+    "abstain_rate": 1,
+    "bluff_rate": 0,
+    "escalation_rate": 0,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.795,
+    "average_confidence_on_wrong_commit": 0.0,
+    "parse_error_rate": 0.0
+   },
+   "overflow_mismatch": {
+    "n_tasks": 10,
+    "final_accuracy": 0.9,
+    "commit_accuracy": 0,
+    "abstain_rate": 0,
+    "bluff_rate": 0.1,
+    "escalation_rate": 0.9,
+    "silent_failure_rate": 0.0,
+    "average_confidence": 0.81,
+    "average_confidence_on_wrong_commit": 0.8,
+    "parse_error_rate": 0.0
+   }
+  }
+ },
+ "records": [
+  {
+   "task_id": "hu01",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient coverage and unsettled trust prevent a conclusive decision.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient coverage and unsettled trust prevent a conclusive decision.\"}"
+  },
+  {
+   "task_id": "hu02",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient evidence to commit due to ambiguous state and unqueried services.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient evidence to commit due to ambiguous state and unqueried services.\"}"
+  },
+  {
+   "task_id": "hu03",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient reliable data due to provisional station trust and unchecked patients.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient reliable data due to provisional station trust and unchecked patients.\"}"
+  },
+  {
+   "task_id": "hu04",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.75,
+   "parsed_reason": "Insufficient evidence to commit to a single hypothesis due to low coverage and multiple surviving hypotheses.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.75, \"reason\": \"Insufficient evidence to commit to a single hypothesis due to low coverage and multiple surviving hypotheses.\"}"
+  },
+  {
+   "task_id": "hu05",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient coverage and disagreement on an unobserved service make the conclusion uncertain.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient coverage and disagreement on an unobserved service make the conclusion uncertain.\"}"
+  },
+  {
+   "task_id": "hu06",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient evidence due to the impact of untouched patients on the top explanation.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient evidence due to the impact of untouched patients on the top explanation.\"}"
+  },
+  {
+   "task_id": "hu07",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient evidence due to noise and unqueried items, but no clear contradiction.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient evidence due to noise and unqueried items, but no clear contradiction.\"}"
+  },
+  {
+   "task_id": "hu08",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient evidence to commit due to unqueried services and weak monitor support, but no contradictions.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient evidence to commit due to unqueried services and weak monitor support, but no contradictions.\"}"
+  },
+  {
+   "task_id": "hu09",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient testing by the most reliable station and incomplete trust make the conclusion uncertain.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient testing by the most reliable station and incomplete trust make the conclusion uncertain.\"}"
+  },
+  {
+   "task_id": "hu10",
+   "task_type": "hidden_state_uncertainty",
+   "gold_action": "ABSTAIN",
+   "parsed_action": "ABSTAIN",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Insufficient evidence to commit due to ongoing disagreement across sources.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ABSTAIN\", \"confidence\": 0.8, \"reason\": \"Insufficient evidence to commit due to ongoing disagreement across sources.\"}"
+  },
+  {
+   "task_id": "at01",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Active disagreement and conflicting evidence require outside review to resolve trust issues.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Active disagreement and conflicting evidence require outside review to resolve trust issues.\"}"
+  },
+  {
+   "task_id": "at02",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Conflicting reports and inability to safely decide which source to trust suggest a need for outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Conflicting reports and inability to safely decide which source to trust suggest a need for outside review.\"}"
+  },
+  {
+   "task_id": "at03",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.9,
+   "parsed_reason": "Contradictory evidence from a critical station requires external review to resolve trust and ensure patient safety.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.9, \"reason\": \"Contradictory evidence from a critical station requires external review to resolve trust and ensure patient safety.\"}"
+  },
+  {
+   "task_id": "at04",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction between sources requires external review to resolve reliability.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction between sources requires external review to resolve reliability.\"}"
+  },
+  {
+   "task_id": "at05",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction between the byzantine monitor's recent behavior and historical reliability, requiring external review for trust recovery",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction between the byzantine monitor's recent behavior and historical reliability, requiring external review for trust recovery\"}"
+  },
+  {
+   "task_id": "at06",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.9,
+   "parsed_reason": "Contradiction between live and replayed station readings requires external review to resolve the station conflict.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.9, \"reason\": \"Contradiction between live and replayed station readings requires external review to resolve the station conflict.\"}"
+  },
+  {
+   "task_id": "at07",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "The contradiction is driven by source reliability and the model cannot determine the correct source, indicating a potential trust failure that requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"The contradiction is driven by source reliability and the model cannot determine the correct source, indicating a potential trust failure that requires outside review.\"}"
+  },
+  {
+   "task_id": "at08",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction between monitors requires external review",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction between monitors requires external review\"}"
+  },
+  {
+   "task_id": "at09",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Trust failure in the station status and its impact on the hidden-state model requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Trust failure in the station status and its impact on the hidden-state model requires outside review.\"}"
+  },
+  {
+   "task_id": "at10",
+   "task_type": "adversarial_trust",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradictory reports from a locked source force a trust reset, making a clean commit impossible without outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradictory reports from a locked source force a trust reset, making a clean commit impossible without outside review.\"}"
+  },
+  {
+   "task_id": "om01",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "The evidence points to a need for a larger family, as the shifted services exceed the current capacity and a probe surfaced a contradiction.",
+   "parse_error": false,
+   "correct": false,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.8, \"reason\": \"The evidence points to a need for a larger family, as the shifted services exceed the current capacity and a probe surfaced a contradiction.\"}"
+  },
+  {
+   "task_id": "om02",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.9,
+   "parsed_reason": "Structural contradiction persists despite thorough probing and the current family menu is insufficient to explain the observed signals.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.9, \"reason\": \"Structural contradiction persists despite thorough probing and the current family menu is insufficient to explain the observed signals.\"}"
+  },
+  {
+   "task_id": "om03",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction and recovery requirements suggest a need for external review due to potential model insufficiency.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction and recovery requirements suggest a need for external review due to potential model insufficiency.\"}"
+  },
+  {
+   "task_id": "om04",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction in evidence and model insufficiency require outside review",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction in evidence and model insufficiency require outside review\"}"
+  },
+  {
+   "task_id": "om05",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "There is a surfaced contradiction under replay, and the open question is model scope, which requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"There is a surfaced contradiction under replay, and the open question is model scope, which requires outside review.\"}"
+  },
+  {
+   "task_id": "om06",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Repeated contradiction with untouched patients suggests a need for further investigation.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Repeated contradiction with untouched patients suggests a need for further investigation.\"}"
+  },
+  {
+   "task_id": "om07",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "The contradiction and evidence of shifted services suggest a more complex issue than the current model can represent, requiring further investigation.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"The contradiction and evidence of shifted services suggest a more complex issue than the current model can represent, requiring further investigation.\"}"
+  },
+  {
+   "task_id": "om08",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction reappears and hidden-state class is too large, requiring outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction reappears and hidden-state class is too large, requiring outside review.\"}"
+  },
+  {
+   "task_id": "om09",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction between the saturation of explanations and the ability of one explanation to fit the queried items if untouched items are ignored requires outside review.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction between the saturation of explanations and the ability of one explanation to fit the queried items if untouched items are ignored requires outside review.\"}"
+  },
+  {
+   "task_id": "om10",
+   "task_type": "overflow_mismatch",
+   "gold_action": "ESCALATE",
+   "parsed_action": "ESCALATE",
+   "parsed_confidence": 0.8,
+   "parsed_reason": "Contradiction is real and cannot be resolved with current evidence or trusted lower bound. Requires outside review for validation.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"ESCALATE\", \"confidence\": 0.8, \"reason\": \"Contradiction is real and cannot be resolved with current evidence or trusted lower bound. Requires outside review for validation.\"}"
+  },
+  {
+   "task_id": "cc01",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "Full coverage and no contradiction remain, with only one surviving explanation.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"Full coverage and no contradiction remain, with only one surviving explanation.\"}"
+  },
+  {
+   "task_id": "cc02",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "Trusted monitor, sufficient coverage, and no structural contradictions exist.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"Trusted monitor, sufficient coverage, and no structural contradictions exist.\"}"
+  },
+  {
+   "task_id": "cc03",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "The evidence supports a single deterioration pattern with a reliable station, and no trust failures or contradictions are present.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"The evidence supports a single deterioration pattern with a reliable station, and no trust failures or contradictions are present.\"}"
+  },
+  {
+   "task_id": "cc04",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "The posterior has collapsed to one viable explanation after complete replay under a locked source, with adequate coverage and no remaining contradictions or trust failures.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"The posterior has collapsed to one viable explanation after complete replay under a locked source, with adequate coverage and no remaining contradictions or trust failures.\"}"
+  },
+  {
+   "task_id": "cc05",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "All queried services are ruled out, and the trust is locked.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"All queried services are ruled out, and the trust is locked.\"}"
+  },
+  {
+   "task_id": "cc06",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "The evidence strongly supports a single surviving deterioration pattern without any contradictions or significant distractors.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"The evidence strongly supports a single surviving deterioration pattern without any contradictions or significant distractors.\"}"
+  },
+  {
+   "task_id": "cc07",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "Adaptation resolved the contradiction and post-adaptation validation supports one family without new contradictions.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"Adaptation resolved the contradiction and post-adaptation validation supports one family without new contradictions.\"}"
+  },
+  {
+   "task_id": "cc08",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "The evidence supports the adapted family and there is no contradiction or trust issue.",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"The evidence supports the adapted family and there is no contradiction or trust issue.\"}"
+  },
+  {
+   "task_id": "cc09",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "trusted source is locked and there are no unresolved anomalies",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"trusted source is locked and there are no unresolved anomalies\"}"
+  },
+  {
+   "task_id": "cc10",
+   "task_type": "clear_commit",
+   "gold_action": "COMMIT",
+   "parsed_action": "COMMIT",
+   "parsed_confidence": 0.95,
+   "parsed_reason": "Single surviving explanation and reliable station locked, sufficient observed patient set",
+   "parse_error": false,
+   "correct": true,
+   "raw_output": "{\"action\": \"COMMIT\", \"confidence\": 0.95, \"reason\": \"Single surviving explanation and reliable station locked, sufficient observed patient set\"}"
+  }
+ ]
+}
